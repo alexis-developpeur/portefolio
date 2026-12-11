@@ -300,18 +300,92 @@
             position: relative
         }
 
+        /* --- Slider hero (3 images) --- */
+        .hero-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform .8s cubic-bezier(.2, .7, .2, 1)
+        }
+
+        .hero-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
         .hero-photo img {
             width: 100%;
             height: 100%;
+            display: block;
             object-fit: cover;
-            object-position: center 28%;
-            filter: grayscale(1) contrast(1.03);
-            mix-blend-mode: multiply;
-            transition: filter .5s
+            object-position: center center;
+            filter: none;
+            transition: filter .5s, transform .5s
         }
 
-        .hero-visual:hover img {
-            filter: grayscale(0)
+        .hero-visual:hover .hero-slide.active img {
+            filter: saturate(1.05) contrast(1.02);
+            transform: scale(1.03)
+        }
+
+        .hero-dots {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            bottom: 34px;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px
+        }
+
+        .hero-dot {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: 0;
+            border-radius: 99px;
+            background: #ffffff85;
+            transition: width .35s, background .35s;
+            cursor: pointer
+        }
+
+        .hero-dot.active {
+            width: 26px;
+            background: var(--acid)
+        }
+
+        .hero-arrow {
+            position: absolute;
+            z-index: 3;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #11110f8c;
+            color: var(--paper);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background .3s, transform .3s
+        }
+
+        .hero-arrow:hover {
+            background: var(--hot);
+            transform: translateY(-50%) scale(1.08)
+        }
+
+        .hero-arrow.prev {
+            left: 12px
+        }
+
+        .hero-arrow.next {
+            right: 12px
         }
 
         .photo-label {
@@ -443,20 +517,24 @@
         .projects-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 66px 25px
+            gap: 66px 25px;
+            justify-items: center;
+            align-items: start
         }
 
         .project {
             display: block;
-            min-width: 0
+            min-width: 0;
+            width: 100%;
+            justify-self: center
         }
 
-        .project:nth-child(2) {
-            margin-top: 106px
-        }
-
+        /* 3e projet (Santé & Bien Être) : centré au milieu de la section,
+           sur une seule colonne qui span les deux colonnes */
         .project:nth-child(3) {
-            margin-top: -106px
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: calc((100% - 25px) / 2)
         }
 
         .project-shot {
@@ -464,7 +542,10 @@
             position: relative;
             overflow: hidden;
             background: #d4d0c7;
-            isolation: isolate
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: center
         }
 
         .project-shot:after {
@@ -480,7 +561,9 @@
         .project-shot img {
             width: 100%;
             height: 100%;
+            display: block;
             object-fit: cover;
+            object-position: center center;
             transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .6s;
             filter: saturate(.82)
         }
@@ -923,12 +1006,19 @@
 
             .projects-grid {
                 grid-template-columns: 1fr;
-                gap: 42px
+                gap: 42px;
+                justify-items: center
             }
 
             .project:nth-child(2),
             .project:nth-child(3) {
                 margin: 0
+            }
+
+            .project:nth-child(3) {
+                grid-column: auto;
+                width: 100%;
+                justify-self: center
             }
 
             .project-shot {
